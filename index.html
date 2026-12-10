@@ -61,31 +61,70 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* 工具列整體結構 */
         .top-bar {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid #E5E5E5;
             padding: 10px 24px;
+        }
+
+        .top-bar-inner {
+            max-width: 1160px;
+            margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .top-bar-header {
+            display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
         }
 
         .tip-text {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: #4A4A4A;
+        }
+
+        .mobile-toggle-btn {
+            display: none;
+            border: 1px solid #D0CCC5;
+            background: #FAF8F5;
+            color: #242424;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
         }
 
         .toolbar {
             display: flex;
-            gap: 8px;
+            gap: 10px;
             align-items: center;
             flex-wrap: wrap;
+        }
+
+        .tool-group {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .tool-group + .tool-group {
+            padding-left: 10px;
+            border-left: 1px solid #E2DFD9;
         }
 
         .tool-btn {
@@ -93,14 +132,16 @@
             background: #FFFFFF;
             color: #333;
             font-family: 'Noto Serif TC', serif;
-            font-size: 0.85rem;
-            padding: 6px 14px;
+            font-size: 0.83rem;
+            padding: 6px 13px;
             border-radius: 20px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
+            gap: 5px;
             transition: all 0.2s ease;
+            white-space: nowrap;
         }
 
         .tool-btn:hover {
@@ -114,11 +155,12 @@
         }
 
         .color-dot {
-            width: 12px;
-            height: 12px;
+            width: 11px;
+            height: 11px;
             border-radius: 50%;
             display: inline-block;
             border: 1px solid rgba(0,0,0,0.2);
+            flex-shrink: 0;
         }
 
         .btn-showcase {
@@ -356,6 +398,7 @@
             display: none !important;
         }
 
+        /* 電腦版輸出專用 */
         body.export-desktop #capture-area {
             width: 1240px;
             max-width: none;
@@ -371,6 +414,7 @@
             gap: 28px;
         }
 
+        /* 手機版輸出專用 */
         body.export-mobile #capture-area {
             width: 480px;
             max-width: none;
@@ -413,13 +457,77 @@
             font-size: 0.84rem;
         }
 
-        @media (max-width: 600px) {
+        /* 手機版工具列收合與整齊分排 */
+        @media (max-width: 768px) {
             .top-bar {
-                justify-content: center;
+                padding: 8px 16px;
             }
+
+            .top-bar-inner {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+            }
+
+            .top-bar-header {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .tip-text {
+                font-size: 0.8rem;
+                color: #555;
+            }
+
+            .mobile-toggle-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+            }
+
+            .toolbar {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                margin-top: 10px;
+                padding-top: 10px;
+                border-top: 1px solid #EAE6DF;
+            }
+
+            .top-bar.open .toolbar {
+                display: flex;
+            }
+
+            .tool-group {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+            }
+
+            .tool-group.group-backup {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tool-group.group-export {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tool-group + .tool-group {
+                padding-left: 0;
+                border-left: none;
+            }
+
+            .tool-btn {
+                width: 100%;
+                padding: 8px 10px;
+                font-size: 0.82rem;
+            }
+
             #capture-area {
-                padding: 40px 18px 64px;
+                padding: 36px 18px 64px;
             }
+
             .card {
                 padding: 24px 20px;
                 min-height: 240px;
@@ -430,34 +538,52 @@
 <body>
 
 <div class="top-bar" id="top-bar">
-    <div class="tip-text">可匯出展示用 HTML 收藏或分享，也可匯出／匯入備份檔留底</div>
-    <div class="toolbar">
-        <button class="tool-btn active" id="btn-beige" onclick="setTheme('beige')">
-            <span class="color-dot" style="background: #FAF8F5;"></span>米白底
-        </button>
-        <button class="tool-btn" id="btn-gray" onclick="setTheme('gray')">
-            <span class="color-dot" style="background: #EFEFEF;"></span>淺灰底
-        </button>
-        <button class="tool-btn" id="btn-dark" onclick="setTheme('dark')">
-            <span class="color-dot" style="background: #16171A;"></span>深色底
-        </button>
-        <button class="tool-btn btn-showcase" onclick="exportShowcaseHtml()">
-            ↗ 匯出展示 HTML
-        </button>
-        <button class="tool-btn" onclick="exportBackup()">
-            ↓ 匯出備份
-        </button>
-        <button class="tool-btn" onclick="triggerImportBackup()">
-            ↑ 匯入備份
-        </button>
-        <input type="file" id="backup-file-input" accept=".json,application/json" style="display:none" onchange="handleImportBackup(event)" />
-        <button class="tool-btn" onclick="resetData()">重設內容</button>
-        <button class="tool-btn btn-download" id="btn-export-desktop" onclick="exportImage('desktop')">
-            ↓ 輸出電腦版
-        </button>
-        <button class="tool-btn btn-download-mobile" id="btn-export-mobile" onclick="exportImage('mobile')">
-            ↓ 輸出手機版
-        </button>
+    <div class="top-bar-inner">
+        <div class="top-bar-header">
+            <div class="tip-text">點擊文字即可編輯，資料自動存於本機瀏覽器</div>
+            <button type="button" class="mobile-toggle-btn" id="mobile-toggle-btn" onclick="toggleMobileToolbar()">
+                主題與匯出 ▾
+            </button>
+        </div>
+
+        <div class="toolbar">
+            <div class="tool-group group-theme">
+                <button class="tool-btn active" id="btn-beige" onclick="setTheme('beige')">
+                    <span class="color-dot" style="background: #FAF8F5;"></span>米白底
+                </button>
+                <button class="tool-btn" id="btn-gray" onclick="setTheme('gray')">
+                    <span class="color-dot" style="background: #EFEFEF;"></span>淺灰底
+                </button>
+                <button class="tool-btn" id="btn-dark" onclick="setTheme('dark')">
+                    <span class="color-dot" style="background: #16171A;"></span>深色底
+                </button>
+            </div>
+
+            <div class="tool-group group-backup">
+                <button class="tool-btn btn-showcase" onclick="exportShowcaseHtml()">
+                    ↗ 匯出展示 HTML
+                </button>
+                <button class="tool-btn" onclick="exportBackup()">
+                    ↓ 匯出備份
+                </button>
+                <button class="tool-btn" onclick="triggerImportBackup()">
+                    ↑ 匯入備份
+                </button>
+                <button class="tool-btn" onclick="resetData()">
+                    重設內容
+                </button>
+                <input type="file" id="backup-file-input" accept=".json,application/json" style="display:none" onchange="handleImportBackup(event)" />
+            </div>
+
+            <div class="tool-group group-export">
+                <button class="tool-btn btn-download" id="btn-export-desktop" onclick="exportImage('desktop')">
+                    ↓ 輸出電腦版
+                </button>
+                <button class="tool-btn btn-download-mobile" id="btn-export-mobile" onclick="exportImage('mobile')">
+                    ↓ 輸出手機版
+                </button>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -515,6 +641,13 @@
         `;
         grid.appendChild(card);
     });
+
+    function toggleMobileToolbar() {
+        const topBar = document.getElementById("top-bar");
+        const toggleBtn = document.getElementById("mobile-toggle-btn");
+        const isOpen = topBar.classList.toggle("open");
+        toggleBtn.innerText = isOpen ? "收起工具 ▴" : "主題與匯出 ▾";
+    }
 
     function normalizeUrl(raw) {
         const val = (raw || "").trim();
@@ -942,7 +1075,7 @@ ${cardsHtml}
             alert("圖片產生失敗，請確認有連上網路（需要載入字體與輸出圖片套件）。");
         }).finally(() => {
             document.body.classList.remove("exporting", "export-mobile", "export-desktop");
-            topBar.style.display = "flex";
+            topBar.style.display = "";
             activeBtn.innerText = originalText;
             activeBtn.disabled = false;
             otherBtn.disabled = false;
