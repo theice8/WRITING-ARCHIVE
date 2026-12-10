@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>年度寫作回顧</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #FAF8F5;
+            --card-bg: #FFFFFF;
+            --text-main: #242424;
+            --text-muted: #46433E;
+            --month-color: #6B5B4E;
+            --accent-color: #7D6B5D;
+            --border-color: #E2DDD5;
+            --tag-bg: #F1ECE4;
+            --edit-hint: rgba(125, 107, 93, 0.08);
+        }
+
+        body.theme-gray {
+            --bg-color: #EFEFEF;
+            --card-bg: #FAFAFA;
+            --text-main: #1E2126;
+            --text-muted: #3F444C;
+            --month-color: #43525A;
+            --accent-color: #52626B;
+            --border-color: #D7DCE2;
+            --tag-bg: #E3E7EC;
+            --edit-hint: rgba(82, 98, 107, 0.08);
+        }
+
+        body.theme-dark {
+            --bg-color: #16171A;
+            --card-bg: #1F2126;
+            --text-main: #ECEAE4;
+            --text-muted: #C8C4BC;
+            --month-color: #D6C3A5;
+            --accent-color: #C2AF92;
+            --border-color: #32353D;
+            --tag-bg: #2A2D34;
+            --edit-hint: rgba(214, 195, 165, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Noto Serif TC', serif;
+            line-height: 1.85;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #E5E5E5;
+            padding: 10px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .tip-text {
+            font-size: 0.85rem;
+            color: #4A4A4A;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            border: 1px solid #D8D4CE;
+            background: #FFFFFF;
+            color: #333;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .tool-btn:hover {
+            background: #F5F3EF;
+        }
+
+        .tool-btn.active {
+            border-color: #242424;
+            background: #242424;
+            color: #FFFFFF;
+        }
+
+        .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid rgba(0,0,0,0.2);
+        }
+
+        .btn-showcase {
+            background: #6B5B4E;
+            color: #FFFFFF;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-showcase:hover {
+            background: #55473C;
+        }
+
+        .btn-download {
+            background: #7D6B5D;
+            color: #FFFFFF;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-download:hover {
+            background: #655549;
+        }
+
+        .btn-download-mobile {
+            background: #43525A;
+            color: #FFFFFF;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-download-mobile:hover {
+            background: #333F46;
+        }
+
+        #capture-area {
+            background-color: var(--bg-color);
+            padding: 56px 32px 64px;
+            transition: background-color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 56px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .year-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.25em;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 28px 28px 24px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .month-header {
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .month-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--month-color);
+            line-height: 1;
+        }
+
+        .work-link {
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .work-link:hover {
+            border-bottom-color: var(--accent-color);
+        }
+
+        .work-link.disabled {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .article-title {
+            font-size: 1.18rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            color: var(--text-main);
+        }
+
+        .excerpt {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-align: justify;
+            padding-left: 14px;
+            border-left: 2px solid var(--border-color);
+            margin-bottom: 16px;
+            flex-grow: 1;
+            white-space: pre-line;
+        }
+
+        .tag-row {
+            margin-top: 4px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tag-field {
+            display: inline-block;
+            background-color: var(--tag-bg);
+            color: var(--month-color);
+            font-size: 0.82rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            min-width: 88px;
+        }
+
+        .url-box {
+            margin-top: 8px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.78rem;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .url-input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.78rem;
+            outline: none;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        .url-input:hover,
+        .url-input:focus {
+            background-color: var(--edit-hint);
+            color: var(--text-main);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 72px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        [contenteditable="true"] {
+            outline: none;
+            border-radius: 4px;
+            transition: background-color 0.15s ease;
+        }
+
+        [contenteditable="true"]:hover {
+            background-color: var(--edit-hint);
+        }
+
+        [contenteditable="true"]:focus {
+            background-color: var(--edit-hint);
+            box-shadow: 0 0 0 1px rgba(125, 107, 93, 0.35);
+        }
+
+        .exporting [contenteditable="true"] {
+            background-color: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .exporting .url-box,
+        .exporting .work-link {
+            display: none !important;
+        }
+
+        body.export-desktop #capture-area {
+            width: 1240px;
+            max-width: none;
+            padding: 56px 40px 64px;
+        }
+
+        body.export-desktop .container {
+            max-width: 1160px;
+        }
+
+        body.export-desktop .grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        body.export-mobile #capture-area {
+            width: 480px;
+            max-width: none;
+            padding: 40px 24px 52px;
+        }
+
+        body.export-mobile .container {
+            max-width: 432px;
+        }
+
+        body.export-mobile header {
+            margin-bottom: 36px;
+            padding-bottom: 24px;
+        }
+
+        body.export-mobile h1 {
+            font-size: 1.8rem;
+        }
+
+        body.export-mobile .subtitle {
+            font-size: 0.92rem;
+        }
+
+        body.export-mobile .excerpt {
+            font-size: 0.98rem;
+        }
+
+        body.export-mobile .grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        body.export-mobile .card {
+            padding: 22px 20px;
+            min-height: 220px;
+        }
+
+        body.export-mobile footer {
+            margin-top: 44px;
+            font-size: 0.84rem;
+        }
+
+        @media (max-width: 600px) {
+            .top-bar {
+                justify-content: center;
+            }
+            #capture-area {
+                padding: 40px 18px 64px;
+            }
+            .card {
+                padding: 24px 20px;
+                min-height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar" id="top-bar">
+    <div class="tip-text">可匯出展示用 HTML 收藏或分享，也可匯出／匯入備份檔留底</div>
+    <div class="toolbar">
+        <button class="tool-btn active" id="btn-beige" onclick="setTheme('beige')">
+            <span class="color-dot" style="background: #FAF8F5;"></span>米白底
+        </button>
+        <button class="tool-btn" id="btn-gray" onclick="setTheme('gray')">
+            <span class="color-dot" style="background: #EFEFEF;"></span>淺灰底
+        </button>
+        <button class="tool-btn" id="btn-dark" onclick="setTheme('dark')">
+            <span class="color-dot" style="background: #16171A;"></span>深色底
+        </button>
+        <button class="tool-btn btn-showcase" onclick="exportShowcaseHtml()">
+            ↗ 匯出展示 HTML
+        </button>
+        <button class="tool-btn" onclick="exportBackup()">
+            ↓ 匯出備份
+        </button>
+        <button class="tool-btn" onclick="triggerImportBackup()">
+            ↑ 匯入備份
+        </button>
+        <input type="file" id="backup-file-input" accept=".json,application/json" style="display:none" onchange="handleImportBackup(event)" />
+        <button class="tool-btn" onclick="resetData()">重設內容</button>
+        <button class="tool-btn btn-download" id="btn-export-desktop" onclick="exportImage('desktop')">
+            ↓ 輸出電腦版
+        </button>
+        <button class="tool-btn btn-download-mobile" id="btn-export-mobile" onclick="exportImage('mobile')">
+            ↓ 輸出手機版
+        </button>
+    </div>
+</div>
+
+<div id="capture-area">
+    <div class="container">
+        <header>
+            <div class="year-label" id="edit-year" contenteditable="true">2026 WRITING ARCHIVE</div>
+            <h1 id="edit-title" contenteditable="true">年度寫作回顧</h1>
+            <p class="subtitle" id="edit-subtitle" contenteditable="true">每月一篇，拾起這一年留下的文字碎片</p>
+        </header>
+
+        <main class="grid" id="months-grid"></main>
+
+        <footer>
+            Written by <span id="edit-author" contenteditable="true">你的名字／筆名</span> · All Rights Reserved.
+        </footer>
+    </div>
+</div>
+
+<script>
+    const STORAGE_KEY = "writing_archive_2026_v2";
+    const months = [
+        { num: "01" }, { num: "02" }, { num: "03" }, { num: "04" },
+        { num: "05" }, { num: "06" }, { num: "07" }, { num: "08" },
+        { num: "09" }, { num: "10" }, { num: "11" }, { num: "12" }
+    ];
+
+    const grid = document.getElementById("months-grid");
+
+    months.forEach((m, idx) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+            <div class="card-body">
+                <div class="month-header">
+                    <span class="month-num">${m.num}</span>
+                    <a class="work-link disabled" id="work-link-${idx}" href="#" target="_blank" rel="noopener noreferrer">閱讀原文 ↗</a>
+                </div>
+                <h2 class="article-title" id="title-${idx}" contenteditable="true">點擊輸入 ${m.num} 月文章標題</h2>
+                <p class="excerpt" id="excerpt-${idx}" contenteditable="true">點擊這裡貼上或輸入你最喜歡的一段節錄，可以放較長的段落喔...</p>
+                <div class="tag-row">
+                    <span class="tag-field" id="tag-${idx}" contenteditable="true">#標籤</span>
+                </div>
+            </div>
+            <div class="url-box">
+                <span>🔗</span>
+                <input
+                    type="url"
+                    class="url-input"
+                    id="url-input-${idx}"
+                    placeholder="貼上原本作品網址（https://...）"
+                    oninput="handleUrlChange(${idx})"
+                />
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+
+    function normalizeUrl(raw) {
+        const val = (raw || "").trim();
+        if (!val) return "";
+        return /^https?:\/\//i.test(val) ? val : `https://${val}`;
+    }
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function handleUrlChange(idx) {
+        const input = document.getElementById(`url-input-${idx}`);
+        const link = document.getElementById(`work-link-${idx}`);
+        const url = normalizeUrl(input.value);
+
+        if (url) {
+            link.href = url;
+            link.classList.remove("disabled");
+        } else {
+            link.href = "#";
+            link.classList.add("disabled");
+        }
+        saveData();
+    }
+
+    function setTheme(theme, skipSave = false) {
+        const body = document.body;
+        const btnBeige = document.getElementById("btn-beige");
+        const btnGray = document.getElementById("btn-gray");
+        const btnDark = document.getElementById("btn-dark");
+
+        body.classList.remove("theme-gray", "theme-dark");
+        btnBeige.classList.remove("active");
+        btnGray.classList.remove("active");
+        btnDark.classList.remove("active");
+
+        if (theme === "gray") {
+            body.classList.add("theme-gray");
+            btnGray.classList.add("active");
+        } else if (theme === "dark") {
+            body.classList.add("theme-dark");
+            btnDark.classList.add("active");
+        } else {
+            btnBeige.classList.add("active");
+        }
+        if (!skipSave) saveData();
+    }
+
+    function getCurrentTheme() {
+        if (document.body.classList.contains("theme-dark")) return "dark";
+        if (document.body.classList.contains("theme-gray")) return "gray";
+        return "beige";
+    }
+
+    function collectCurrentData() {
+        return {
+            version: 2,
+            theme: getCurrentTheme(),
+            year: document.getElementById("edit-year").innerText,
+            title: document.getElementById("edit-title").innerText,
+            subtitle: document.getElementById("edit-subtitle").innerText,
+            author: document.getElementById("edit-author").innerText,
+            items: months.map((_, idx) => ({
+                title: document.getElementById(`title-${idx}`).innerText,
+                excerpt: document.getElementById(`excerpt-${idx}`).innerText,
+                tag: document.getElementById(`tag-${idx}`).innerText,
+                url: document.getElementById(`url-input-${idx}`).value
+            }))
+        };
+    }
+
+    function applyDataToDom(data) {
+        if (!data) return;
+        if (data.theme) setTheme(data.theme, true);
+        if (data.year) document.getElementById("edit-year").innerText = data.year;
+        if (data.title) document.getElementById("edit-title").innerText = data.title;
+        if (data.subtitle) document.getElementById("edit-subtitle").innerText = data.subtitle;
+        if (data.author) document.getElementById("edit-author").innerText = data.author;
+        if (Array.isArray(data.items)) {
+            data.items.forEach((item, idx) => {
+                if (!item || idx >= months.length) return;
+                if (item.title) document.getElementById(`title-${idx}`).innerText = item.title;
+                if (item.excerpt) document.getElementById(`excerpt-${idx}`).innerText = item.excerpt;
+                if (item.tag) document.getElementById(`tag-${idx}`).innerText = item.tag;
+                if (typeof item.url === "string") {
+                    document.getElementById(`url-input-${idx}`).value = item.url;
+                    const url = normalizeUrl(item.url);
+                    const link = document.getElementById(`work-link-${idx}`);
+                    if (url) {
+                        link.href = url;
+                        link.classList.remove("disabled");
+                    } else {
+                        link.href = "#";
+                        link.classList.add("disabled");
+                    }
+                }
+            });
+        }
+    }
+
+    function saveData() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(collectCurrentData()));
+        } catch (e) {}
+    }
+
+    function loadData() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("writing_archive_2026_v1");
+            if (!raw) return;
+            applyDataToDom(JSON.parse(raw));
+        } catch (e) {}
+    }
+
+    function downloadFile(filename, content, mimeType = "application/octet-stream") {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportBackup() {
+        const data = collectCurrentData();
+        const safeTitle = (data.title || "年度寫作回顧").trim().replace(/[\\/:*?"<>|]/g, "_");
+        downloadFile(`${safeTitle}_備份.json`, JSON.stringify(data, null, 2), "application/json;charset=utf-8");
+    }
+
+    function triggerImportBackup() {
+        const input = document.getElementById("backup-file-input");
+        input.value = "";
+        input.click();
+    }
+
+    function handleImportBackup(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (!parsed || !Array.isArray(parsed.items)) {
+                    alert("這份備份檔格式不正確，無法匯入。");
+                    return;
+                }
+                applyDataToDom(parsed);
+                saveData();
+                alert("備份資料已成功匯入並儲存！");
+            } catch (err) {
+                alert("讀取備份檔失敗，請確認檔案是否完整。");
+            }
+        };
+        reader.readAsText(file, "utf-8");
+    }
+
+    function exportShowcaseHtml() {
+        const data = collectCurrentData();
+        const themeClass = data.theme === "dark" ? "theme-dark" : (data.theme === "gray" ? "theme-gray" : "");
+        const safeTitle = (data.title || "年度寫作回顧").trim().replace(/[\\/:*?"<>|]/g, "_");
+
+        const cardsHtml = months.map((m, idx) => {
+            const item = (data.items && data.items[idx]) || {};
+            const url = normalizeUrl(item.url);
+            const linkHtml = url
+                ? `<a class="work-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">閱讀原文 ↗</a>`
+                : `<span class="work-link disabled">未附連結</span>`;
+            const tagText = (item.tag || "").trim();
+            const tagHtml = tagText
+                ? `<div class="tag-row"><span class="tag-field">${escapeHtml(tagText)}</span></div>`
+                : "";
+
+            return `
+            <article class="card">
+                <div class="card-body">
+                    <div class="month-header">
+                        <span class="month-num">${m.num}</span>
+                        ${linkHtml}
+                    </div>
+                    <h2 class="article-title">${escapeHtml(item.title || "")}</h2>
+                    <p class="excerpt">${escapeHtml(item.excerpt || "")}</p>
+                    ${tagHtml}
+                </div>
+            </article>`;
+        }).join("\n");
+
+        const showcaseHtml = `<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${escapeHtml(data.title || "年度寫作回顧")}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FAF8F5;
+            --card-bg: #FFFFFF;
+            --text-main: #242424;
+            --text-muted: #46433E;
+            --month-color: #6B5B4E;
+            --accent-color: #7D6B5D;
+            --border-color: #E2DDD5;
+            --tag-bg: #F1ECE4;
+        }
+        body.theme-gray {
+            --bg-color: #EFEFEF;
+            --card-bg: #FAFAFA;
+            --text-main: #1E2126;
+            --text-muted: #3F444C;
+            --month-color: #43525A;
+            --accent-color: #52626B;
+            --border-color: #D7DCE2;
+            --tag-bg: #E3E7EC;
+        }
+        body.theme-dark {
+            --bg-color: #16171A;
+            --card-bg: #1F2126;
+            --text-main: #ECEAE4;
+            --text-muted: #C8C4BC;
+            --month-color: #D6C3A5;
+            --accent-color: #C2AF92;
+            --border-color: #32353D;
+            --tag-bg: #2A2D34;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Noto Serif TC', serif;
+            line-height: 1.85;
+            -webkit-font-smoothing: antialiased;
+            padding: 56px 32px 64px;
+        }
+        .container { max-width: 1160px; margin: 0 auto; }
+        header {
+            text-align: center;
+            margin-bottom: 56px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .year-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.25em;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            margin-bottom: 16px;
+        }
+        .subtitle {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 28px;
+            align-items: stretch;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 28px 28px 24px;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-body { display: flex; flex-direction: column; flex-grow: 1; }
+        .month-header {
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .month-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--month-color);
+            line-height: 1;
+        }
+        .work-link {
+            font-size: 0.82rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-color);
+            padding-bottom: 1px;
+        }
+        .work-link:hover { opacity: 0.75; }
+        .work-link.disabled {
+            opacity: 0.35;
+            border-bottom-color: transparent;
+        }
+        .article-title {
+            font-size: 1.18rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            color: var(--text-main);
+        }
+        .excerpt {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-align: justify;
+            padding-left: 14px;
+            border-left: 2px solid var(--border-color);
+            margin-bottom: 16px;
+            flex-grow: 1;
+            white-space: pre-line;
+        }
+        .tag-row {
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .tag-field {
+            display: inline-block;
+            background-color: var(--tag-bg);
+            color: var(--month-color);
+            font-size: 0.82rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+        }
+        footer {
+            text-align: center;
+            margin-top: 72px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+        @media (max-width: 600px) {
+            body { padding: 40px 18px 64px; }
+            .card { padding: 24px 20px; min-height: 220px; }
+        }
+    </style>
+</head>
+<body class="${themeClass}">
+    <div class="container">
+        <header>
+            <div class="year-label">${escapeHtml(data.year || "")}</div>
+            <h1>${escapeHtml(data.title || "")}</h1>
+            <p class="subtitle">${escapeHtml(data.subtitle || "")}</p>
+        </header>
+        <main class="grid">
+${cardsHtml}
+        </main>
+        <footer>
+            Written by ${escapeHtml(data.author || "")} · All Rights Reserved.
+        </footer>
+    </div>
+</body>
+</html>`;
+
+        downloadFile(`${safeTitle}_展示版.html`, showcaseHtml, "text/html;charset=utf-8");
+    }
+
+    function resetData() {
+        if (!confirm("確定要清除所有已填寫的文字、Tag 與網址，恢復成空白模板嗎？")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem("writing_archive_2026_v1");
+        location.reload();
+    }
+
+    document.addEventListener("input", (e) => {
+        if (e.target.matches('[contenteditable="true"]')) {
+            saveData();
+        }
+    });
+
+    function exportImage(mode = "desktop") {
+        const isMobile = mode === "mobile";
+        const activeBtn = document.getElementById(isMobile ? "btn-export-mobile" : "btn-export-desktop");
+        const otherBtn = document.getElementById(isMobile ? "btn-export-desktop" : "btn-export-mobile");
+        const topBar = document.getElementById("top-bar");
+        const captureArea = document.getElementById("capture-area");
+        const originalText = activeBtn.innerText;
+
+        activeBtn.innerText = "正在產生圖片...";
+        activeBtn.disabled = true;
+        otherBtn.disabled = true;
+        topBar.style.display = "none";
+
+        document.body.classList.add("exporting");
+        document.body.classList.add(isMobile ? "export-mobile" : "export-desktop");
+
+        const targetWidth = isMobile ? 480 : 1240;
+
+        html2canvas(captureArea, {
+            scale: 2,
+            useCORS: true,
+            width: targetWidth,
+            windowWidth: targetWidth,
+            backgroundColor: getComputedStyle(document.body).getPropertyValue("--bg-color").trim()
+        }).then(canvas => {
+            const link = document.createElement("a");
+            const theme = getCurrentTheme();
+            const themeLabel = theme === "dark" ? "深色版" : (theme === "gray" ? "淺灰版" : "米白版");
+            const deviceLabel = isMobile ? "手機版" : "電腦版";
+            link.download = `年度寫作回顧_${deviceLabel}_${themeLabel}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        }).catch(() => {
+            alert("圖片產生失敗，請確認有連上網路（需要載入字體與輸出圖片套件）。");
+        }).finally(() => {
+            document.body.classList.remove("exporting", "export-mobile", "export-desktop");
+            topBar.style.display = "flex";
+            activeBtn.innerText = originalText;
+            activeBtn.disabled = false;
+            otherBtn.disabled = false;
+        });
+    }
+
+    loadData();
+</script>
+
+</body>
+</html>
